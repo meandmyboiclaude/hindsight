@@ -168,7 +168,8 @@ class OpenAICompatibleLLM(LLMInterface):
             )
             logger.info(f"Connection verified: {self.provider}/{self.model}")
         except Exception as e:
-            raise RuntimeError(f"Connection verification failed for {self.provider}/{self.model}: {e}") from e
+            logger.warning(f"Connection verification failed for {self.provider}/{self.model}: {e} — continuing anyway (lazy connect)")
+            # Don't raise — allow startup to continue, LLM will be retried on first real call
 
     def _supports_reasoning_model(self) -> bool:
         """Check if the current model is a reasoning model (o1, o3, GPT-5, DeepSeek)."""
